@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Alex Mercer — Creative Designer</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Mono:wght@300;400&family=Space+Grotesk:wght@300;400;500&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --cream: #F2EDE4;
+    --gold: #C9A84C;
+    --gold-light: #E8C97A;
+    --ink: #0E0D0B;
+    --ink-soft: #1A1916;
+    --muted: #6B6760;
+    --border: rgba(201,168,76,0.2);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--ink);
+    color: var(--cream);
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 300;
+    cursor: none;
+    overflow-x: hidden;
+  }
+
+  /* ── Custom Cursor ── */
+  #cursor {
+    position: fixed; width: 10px; height: 10px;
+    background: var(--gold); border-radius: 50%;
+    pointer-events: none; z-index: 9999;
+    transform: translate(-50%,-50%);
+    transition: transform 0.1s, width 0.3s, height 0.3s, background 0.3s;
+    mix-blend-mode: difference;
+  }
+  #cursor-ring {
+    position: fixed; width: 36px; height: 36px;
+    border: 1px solid var(--gold); border-radius: 50%;
+    pointer-events: none; z-index: 9998;
+    transform: translate(-50%,-50%);
+    transition: transform 0.15s ease-out, width 0.3s, height 0.3s, opacity 0.3s;
+    opacity: 0.6;
+  }
+  body:hover #cursor { opacity: 1; }
+
+  /* ── Nav ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1.6rem 3rem;
+    z-index: 100;
+    background: linear-gradient(to bottom, rgba(14,13,11,0.95) 0%, transparent 100%);
+    border-bottom: 0.5px solid rgba(201,168,76,0.1);
+  }
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.35rem; font-weight: 300; letter-spacing: 0.12em;
+    color: var(--cream); text-decoration: none;
+  }
+  .nav-logo span { color: var(--gold); }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a {
+    font-family: 'DM Mono', monospace; font-size: 0.7rem; letter-spacing: 0.15em;
+    text-transform: uppercase; color: var(--muted); text-decoration: none;
+    transition: color 0.3s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+
+  /* ── Hero ── */
+  #hero {
+    min-height: 100vh; display: flex; flex-direction: column;
+    justify-content: flex-end; padding: 0 3rem 5rem;
+    position: relative; overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0; z-index: 0;
+  }
+  .hero-geo {
+    position: absolute;
+    border: 0.5px solid var(--border);
+  }
+  .geo-1 {
+    width: 500px; height: 500px; right: -80px; top: 50%;
+    transform: translateY(-50%) rotate(15deg);
+    border-radius: 2px;
+    animation: rotateSlow 30s linear infinite;
+  }
+  .geo-2 {
+    width: 320px; height: 320px; right: 80px; top: 50%;
+    transform: translateY(-50%) rotate(35deg);
+    border-color: rgba(201,168,76,0.1);
+    animation: rotateSlow 20s linear infinite reverse;
+  }
+  .geo-3 {
+    width: 160px; height: 160px; right: 220px; top: 50%;
+    transform: translateY(-50%) rotate(55deg);
+    border-color: rgba(201,168,76,0.3);
+    animation: rotateSlow 12s linear infinite;
+  }
+  @keyframes rotateSlow { to { transform: translateY(-50%) rotate(375deg); } }
+  .geo-1 { animation: r1 30s linear infinite; }
+  .geo-2 { animation: r2 20s linear infinite; }
+  .geo-3 { animation: r3 12s linear infinite; }
+  @keyframes r1 { from { transform: translateY(-50%) rotate(15deg); } to { transform: translateY(-50%) rotate(375deg); } }
+  @keyframes r2 { from { transform: translateY(-50%) rotate(35deg); } to { transform: translateY(-50%) rotate(-325deg); } }
+  @keyframes r3 { from { transform: translateY(-50%) rotate(55deg); } to { transform: translateY(-50%) rotate(415deg); } }
+
+  .dot-grid {
+    position: absolute; inset: 0;
+    background-image: radial-gradient(rgba(201,168,76,0.12) 1px, transparent 1px);
+    background-size: 48px 48px;
+    mask-image: radial-gradient(ellipse 80% 80% at 20% 60%, black 20%, transparent 80%);
+  }
+  .hero-content { position: relative; z-index: 1; max-width: 720px; }
+  .hero-eyebrow {
+    font-family: 'DM Mono', monospace; font-size: 0.68rem;
+    letter-spacing: 0.22em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 1.4rem;
+    display: flex; align-items: center; gap: 1rem;
+    opacity: 0; animation: fadeUp 0.8s 0.2s forwards;
+  }
+  .hero-eyebrow::before {
+    content: ''; display: block; width: 40px; height: 0.5px;
+    background: var(--gold);
+  }
+  h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3.8rem, 8vw, 7rem);
+    font-weight: 300; line-height: 1.04;
+    letter-spacing: -0.01em;
+    opacity: 0; animation: fadeUp 0.9s 0.4s forwards;
+  }
+  h1 em { font-style: italic; color: var(--gold-light); }
+  .hero-sub {
+    margin-top: 2rem; max-width: 480px;
+    font-size: 0.95rem; line-height: 1.8;
+    color: rgba(242,237,228,0.6);
+    opacity: 0; animation: fadeUp 0.9s 0.65s forwards;
+  }
+  .hero-cta {
+    margin-top: 2.8rem; display: flex; gap: 1.5rem; align-items: center;
+    opacity: 0; animation: fadeUp 0.9s 0.85s forwards;
+  }
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 0.6rem;
+    padding: 0.85rem 2rem;
+    background: var(--gold); color: var(--ink);
+    font-family: 'DM Mono', monospace; font-size: 0.72rem;
+    letter-spacing: 0.15em; text-transform: uppercase;
+    text-decoration: none; font-weight: 400;
+    transition: background 0.3s, transform 0.2s;
+  }
+  .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); }
+  .btn-ghost {
+    font-family: 'DM Mono', monospace; font-size: 0.72rem;
+    letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--muted); text-decoration: none;
+    transition: color 0.3s;
+  }
+  .btn-ghost:hover { color: var(--cream); }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── Scroll line ── */
+  .scroll-indicator {
+    position: absolute; bottom: 2.5rem; right: 3rem;
+    display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+    font-family: 'DM Mono', monospace; font-size: 0.6rem;
+    letter-spacing: 0.2em; color: var(--muted);
+    writing-mode: vertical-rl; text-orientation: mixed;
+    opacity: 0; animation: fadeIn 1s 1.2s forwards;
+  }
+  .scroll-line {
+    width: 0.5px; height: 60px; background: linear-gradient(var(--gold), transparent);
+    animation: scrollPulse 2s ease-in-out infinite;
+  }
+  @keyframes scrollPulse { 0%,100% { opacity: 0.4; } 50% { opacity: 1; } }
+  @keyframes fadeIn { to { opacity: 1; } }
+
+  /* ── Section base ── */
+  section { padding: 7rem 3rem; }
+  .section-label {
+    font-family: 'DM Mono', monospace; font-size: 0.65rem;
+    letter-spacing: 0.25em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 1rem;
+    display: flex; align-items: center; gap: 0.8rem;
+  }
+  .section-label::after {
+    content: ''; display: block; flex: 1; max-width: 60px; height: 0.5px;
+    background: var(--border);
+  }
+  h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.4rem, 4vw, 3.4rem);
+    font-weight: 300; line-height: 1.15;
+  }
+
+  /* ── About ── */
+  #about {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 6rem; align-items: center;
+    border-top: 0.5px solid var(--border);
+  }
+  .about-portrait {
+    position: relative; aspect-ratio: 3/4; max-height: 560px;
+  }
+  .portrait-box {
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, #1f1d18 0%, #2a2720 100%);
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+  }
+  .portrait-initials {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 7rem; font-weight: 300; color: rgba(201,168,76,0.15);
+    letter-spacing: 0.1em;
+  }
+  .portrait-border {
+    position: absolute; top: 1.2rem; left: 1.2rem; right: -1.2rem; bottom: -1.2rem;
+    border: 0.5px solid var(--border); z-index: -1;
+  }
+  .about-text h2 { margin-bottom: 1.6rem; }
+  .about-text p {
+    font-size: 0.95rem; line-height: 1.85; color: rgba(242,237,228,0.65);
+    margin-bottom: 1.2rem;
+  }
+  .about-stats {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 1.5rem; margin-top: 2.5rem; padding-top: 2.5rem;
+    border-top: 0.5px solid var(--border);
+  }
+  .stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.6rem; font-weight: 300; color: var(--gold);
+    line-height: 1;
+  }
+  .stat-label {
+    font-family: 'DM Mono', monospace; font-size: 0.65rem;
+    letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--muted); margin-top: 0.3rem;
+  }
+
+  /* ── Skills ── */
+  #skills { border-top: 0.5px solid var(--border); }
+  #skills h2 { margin-bottom: 3.5rem; max-width: 500px; }
+  .skills-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5px;
+  }
+  .skill-card {
+    background: rgba(242,237,228,0.02);
+    border: 0.5px solid var(--border);
+    padding: 2.5rem 2rem;
+    transition: background 0.4s, border-color 0.4s;
+    position: relative; overflow: hidden;
+  }
+  .skill-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 1.5px;
+    background: var(--gold); transform: scaleX(0); transform-origin: left;
+    transition: transform 0.4s;
+  }
+  .skill-card:hover { background: rgba(201,168,76,0.04); border-color: rgba(201,168,76,0.35); }
+  .skill-card:hover::before { transform: scaleX(1); }
+  .skill-icon {
+    font-size: 1.6rem; margin-bottom: 1.4rem; display: block;
+  }
+  .skill-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem; font-weight: 400; margin-bottom: 0.7rem;
+  }
+  .skill-desc {
+    font-size: 0.85rem; line-height: 1.7; color: var(--muted);
+  }
+  .skill-tags {
+    display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.5rem;
+  }
+  .tag {
+    font-family: 'DM Mono', monospace; font-size: 0.62rem;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    padding: 0.25rem 0.7rem;
+    border: 0.5px solid rgba(201,168,76,0.25); color: var(--muted);
+  }
+
+  /* ── Work ── */
+  #work { border-top: 0.5px solid var(--border); }
+  #work h2 { margin-bottom: 3.5rem; }
+  .work-grid {
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5px;
+  }
+  .work-card {
+    position: relative; overflow: hidden;
+    background: var(--ink-soft);
+    aspect-ratio: 4/3;
+    display: flex; flex-direction: column; justify-content: flex-end;
+    border: 0.5px solid var(--border);
+    transition: border-color 0.4s;
+  }
+  .work-card:first-child { grid-column: 1 / -1; aspect-ratio: 16/7; }
+  .work-card-bg {
+    position: absolute; inset: 0; z-index: 0;
+    transition: transform 0.7s cubic-bezier(0.25,0.46,0.45,0.94);
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+  }
+  .work-card:hover .work-card-bg { transform: scale(1.04); }
+  .work-card:hover { border-color: rgba(201,168,76,0.4); }
+  .card-pattern {
+    width: 100%; height: 100%; opacity: 0.5;
+  }
+  .work-card-content {
+    position: relative; z-index: 1; padding: 2rem;
+    background: linear-gradient(transparent, rgba(14,13,11,0.92) 60%);
+  }
+  .work-tag {
+    font-family: 'DM Mono', monospace; font-size: 0.62rem;
+    letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 0.5rem; display: block;
+  }
+  .work-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.8rem; font-weight: 300; line-height: 1.2;
+    margin-bottom: 0.5rem;
+  }
+  .work-card:first-child .work-title { font-size: 2.6rem; }
+  .work-desc {
+    font-size: 0.82rem; color: rgba(242,237,228,0.55); line-height: 1.6;
+  }
+  .work-arrow {
+    position: absolute; top: 1.5rem; right: 1.5rem; z-index: 1;
+    width: 36px; height: 36px;
+    border: 0.5px solid rgba(201,168,76,0.3);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--gold); font-size: 1rem;
+    opacity: 0; transform: translate(-4px, 4px);
+    transition: opacity 0.3s, transform 0.3s;
+  }
+  .work-card:hover .work-arrow { opacity: 1; transform: translate(0, 0); }
+
+  /* ── Process ── */
+  #process { border-top: 0.5px solid var(--border); }
+  #process h2 { margin-bottom: 4rem; }
+  .process-steps {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 0;
+  }
+  .process-step {
+    padding: 2rem; border-left: 0.5px solid var(--border);
+    position: relative;
+  }
+  .step-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3.5rem; font-weight: 300; color: rgba(201,168,76,0.15);
+    line-height: 1; margin-bottom: 1rem; display: block;
+  }
+  .step-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem; font-weight: 400; margin-bottom: 0.6rem;
+  }
+  .step-desc { font-size: 0.82rem; line-height: 1.7; color: var(--muted); }
+
+  /* ── Contact ── */
+  #contact {
+    border-top: 0.5px solid var(--border);
+    text-align: center; padding: 8rem 3rem;
+  }
+  #contact h2 { font-size: clamp(2.8rem, 6vw, 5rem); margin-bottom: 1.2rem; }
+  #contact p { color: var(--muted); max-width: 400px; margin: 0 auto 2.5rem; font-size: 0.9rem; line-height: 1.8; }
+  .contact-email {
+    display: inline-block;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem; font-style: italic;
+    color: var(--gold); text-decoration: none;
+    border-bottom: 0.5px solid rgba(201,168,76,0.4);
+    padding-bottom: 0.2rem;
+    transition: color 0.3s, border-color 0.3s;
+  }
+  .contact-email:hover { color: var(--gold-light); border-color: var(--gold); }
+  .social-row {
+    display: flex; justify-content: center; gap: 2.5rem;
+    margin-top: 3rem;
+  }
+  .social-link {
+    font-family: 'DM Mono', monospace; font-size: 0.65rem;
+    letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--muted); text-decoration: none;
+    transition: color 0.3s;
+  }
+  .social-link:hover { color: var(--gold); }
+
+  /* ── Footer ── */
+  footer {
+    padding: 2rem 3rem; display: flex; justify-content: space-between;
+    border-top: 0.5px solid var(--border);
+    font-family: 'DM Mono', monospace; font-size: 0.62rem;
+    letter-spacing: 0.12em; color: rgba(107,103,96,0.6);
+  }
+
+  /* ── Reveal animation ── */
+  .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.8s ease, transform 0.8s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body>
+
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#">A<span>.</span>MERCER</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#work">Work</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg">
+    <div class="dot-grid"></div>
+    <div class="hero-geo geo-1"></div>
+    <div class="hero-geo geo-2"></div>
+    <div class="hero-geo geo-3"></div>
+  </div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Creative Designer &amp; Visual Storyteller</div>
+    <h1>Crafting<br><em>Worlds</em><br>Through Design</h1>
+    <p class="hero-sub">I shape brands, experiences, and moving images — turning abstract ideas into visual language that resonates and endures.</p>
+    <div class="hero-cta">
+      <a href="#work" class="btn-primary">View Selected Work →</a>
+      <a href="#contact" class="btn-ghost">Get in Touch</a>
+    </div>
+  </div>
+  <div class="scroll-indicator">
+    <div class="scroll-line"></div>
+    Scroll
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-portrait reveal">
+    <div class="portrait-box">
+      <span class="portrait-initials">AM</span>
+    </div>
+    <div class="portrait-border"></div>
+  </div>
+  <div class="about-text reveal">
+    <div class="section-label">About Me</div>
+    <h2>Designer,<br><em>Maker,</em> Thinker</h2>
+    <p>I'm Alex Mercer — a multidisciplinary creative with a decade of experience spanning UI/UX, brand identity, illustration, and motion design. I believe design is not decoration; it is communication at its most precise.</p>
+    <p>My work lives at the intersection of concept and craft. Whether I'm building a full brand system, prototyping an app interaction, or directing a motion piece, I bring the same obsessive attention to detail and curiosity about what's possible.</p>
+    <div class="about-stats">
+      <div>
+        <div class="stat-num">10+</div>
+        <div class="stat-label">Years Experience</div>
+      </div>
+      <div>
+        <div class="stat-num">80+</div>
+        <div class="stat-label">Projects Delivered</div>
+      </div>
+      <div>
+        <div class="stat-num">24</div>
+        <div class="stat-label">Award Wins</div>
+      </div>
+      <div>
+        <div class="stat-num">12</div>
+        <div class="stat-label">Global Clients</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-label reveal">Disciplines</div>
+  <h2 class="reveal">Where I<br><em>Excel</em></h2>
+  <div class="skills-grid" style="margin-top: 3rem;">
+    <div class="skill-card reveal">
+      <span class="skill-icon">◈</span>
+      <div class="skill-name">UI/UX Design</div>
+      <p class="skill-desc">End-to-end product design — from wireframes and user flows to high-fidelity prototypes that delight and convert.</p>
+      <div class="skill-tags">
+        <span class="tag">Figma</span>
+        <span class="tag">Prototyping</span>
+        <span class="tag">Research</span>
+        <span class="tag">Systems</span>
+      </div>
+    </div>
+    <div class="skill-card reveal">
+      <span class="skill-icon">◉</span>
+      <div class="skill-name">Brand Identity</div>
+      <p class="skill-desc">Strategic brand building — logos, visual systems, typography, color, and guidelines that give organisations a voice.</p>
+      <div class="skill-tags">
+        <span class="tag">Logo Design</span>
+        <span class="tag">Style Guides</span>
+        <span class="tag">Print</span>
+        <span class="tag">Packaging</span>
+      </div>
+    </div>
+    <div class="skill-card reveal">
+      <span class="skill-icon">▷</span>
+      <div class="skill-name">Motion & Video</div>
+      <p class="skill-desc">Kinetic storytelling — animated brand assets, UI motion, title sequences, and motion graphics that breathe life into ideas.</p>
+      <div class="skill-tags">
+        <span class="tag">After Effects</span>
+        <span class="tag">Lottie</span>
+        <span class="tag">3D</span>
+        <span class="tag">Editing</span>
+      </div>
+    </div>
+    <div class="skill-card reveal">
+      <span class="skill-icon">✦</span>
+      <div class="skill-name">Illustration</div>
+      <p class="skill-desc">Custom illustration — from editorial and conceptual to character and iconography — all built with a distinctive hand.</p>
+      <div class="skill-tags">
+        <span class="tag">Procreate</span>
+        <span class="tag">Illustrator</span>
+        <span class="tag">Editorial</span>
+      </div>
+    </div>
+    <div class="skill-card reveal">
+      <span class="skill-icon">⬡</span>
+      <div class="skill-name">Creative Direction</div>
+      <p class="skill-desc">Leading multi-disciplinary teams and campaigns — setting the vision, maintaining quality, and shipping on time.</p>
+      <div class="skill-tags">
+        <span class="tag">Strategy</span>
+        <span class="tag">Art Direction</span>
+        <span class="tag">Campaigns</span>
+      </div>
+    </div>
+    <div class="skill-card reveal">
+      <span class="skill-icon">⬭</span>
+      <div class="skill-name">Typography</div>
+      <p class="skill-desc">Type as design — from editorial layouts and bespoke lettering to type systems that give projects a distinct presence.</p>
+      <div class="skill-tags">
+        <span class="tag">Lettering</span>
+        <span class="tag">Editorial</span>
+        <span class="tag">Web Type</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WORK -->
+<section id="work">
+  <div class="section-label reveal">Selected Work</div>
+  <h2 class="reveal">Recent<br><em>Projects</em></h2>
+  <div class="work-grid" style="margin-top: 3rem;">
+
+    <div class="work-card reveal">
+      <div class="work-card-bg">
+        <svg class="card-pattern" viewBox="0 0 1200 500" xmlns="http://www.w3.org/2000/svg">
+          <rect width="1200" height="500" fill="#1A1410"/>
+          <circle cx="900" cy="250" r="280" fill="none" stroke="#C9A84C" stroke-width="0.5" opacity="0.3"/>
+          <circle cx="900" cy="250" r="180" fill="none" stroke="#C9A84C" stroke-width="0.5" opacity="0.25"/>
+          <circle cx="900" cy="250" r="100" fill="none" stroke="#C9A84C" stroke-width="0.5" opacity="0.4"/>
+          <line x1="620" y1="250" x2="1180" y2="250" stroke="#C9A84C" stroke-width="0.5" opacity="0.2"/>
+          <line x1="900" y1="0" x2="900" y2="500" stroke="#C9A84C" stroke-width="0.5" opacity="0.2"/>
+          <text x="200" y="300" font-family="Georgia,serif" font-size="120" fill="#C9A84C" opacity="0.08" font-style="italic">Luminis</text>
+        </svg>
+      </div>
+      <div class="work-arrow">↗</div>
+      <div class="work-card-content">
+        <span class="work-tag">Branding · Identity System</span>
+        <div class="work-title">Luminis — Luxury Hospitality Brand</div>
+        <p class="work-desc">Full visual identity for a boutique hotel chain spanning 4 continents — logo, type system, print collateral, and environmental signage.</p>
+      </div>
+    </div>
+
+    <div class="work-card reveal">
+      <div class="work-card-bg">
+        <svg class="card-pattern" viewBox="0 0 600 450" xmlns="http://www.w3.org/2000/svg">
+          <rect width="600" height="450" fill="#111820"/>
+          <rect x="60" y="60" width="480" height="330" rx="12" fill="#1A2535" stroke="#378ADD" stroke-width="0.5" opacity="0.6"/>
+          <rect x="80" y="90" width="200" height="30" rx="4" fill="#1E2D45"/>
+          <rect x="80" y="135" width="440" height="8" rx="2" fill="#223044"/>
+          <rect x="80" y="153" width="320" height="8" rx="2" fill="#1E2D45"/>
+          <rect x="80" y="190" width="130" height="110" rx="8" fill="#1A2C44" stroke="#378ADD" stroke-width="0.5"/>
+          <rect x="225" y="190" width="130" height="110" rx="8" fill="#1A2C44" stroke="#378ADD" stroke-width="0.5"/>
+          <rect x="370" y="190" width="150" height="110" rx="8" fill="#1A2C44" stroke="#378ADD" stroke-width="0.5"/>
+          <circle cx="145" cy="235" r="20" fill="#378ADD" opacity="0.4"/>
+          <circle cx="290" cy="235" r="20" fill="#5DCAA5" opacity="0.4"/>
+          <circle cx="445" cy="235" r="20" fill="#C9A84C" opacity="0.4"/>
+        </svg>
+      </div>
+      <div class="work-arrow">↗</div>
+      <div class="work-card-content">
+        <span class="work-tag">UI/UX · Product Design</span>
+        <div class="work-title">Flux — SaaS Analytics Dashboard</div>
+        <p class="work-desc">End-to-end UX for a B2B data platform — research, information architecture, component library, and interactive prototype.</p>
+      </div>
+    </div>
+
+    <div class="work-card reveal">
+      <div class="work-card-bg">
+        <svg class="card-pattern" viewBox="0 0 600 450" xmlns="http://www.w3.org/2000/svg">
+          <rect width="600" height="450" fill="#0D1510"/>
+          <polygon points="300,80 480,360 120,360" fill="none" stroke="#5DCAA5" stroke-width="0.5" opacity="0.5"/>
+          <polygon points="300,140 420,340 180,340" fill="none" stroke="#5DCAA5" stroke-width="0.4" opacity="0.35"/>
+          <polygon points="300,200 360,320 240,320" fill="#5DCAA5" opacity="0.08"/>
+          <circle cx="300" cy="220" r="40" fill="#5DCAA5" opacity="0.12"/>
+          <text x="300" y="230" text-anchor="middle" font-family="Georgia,serif" font-size="16" fill="#9FE1CB" opacity="0.7" font-style="italic">Verdant</text>
+        </svg>
+      </div>
+      <div class="work-arrow">↗</div>
+      <div class="work-card-content">
+        <span class="work-tag">Motion · Brand Film</span>
+        <div class="work-title">Verdant — Sustainability Campaign</div>
+        <p class="work-desc">60-second brand film and motion identity system for an ethical consumer goods label, debuted at Cannes Lions.</p>
+      </div>
+    </div>
+
+    <div class="work-card reveal">
+      <div class="work-card-bg">
+        <svg class="card-pattern" viewBox="0 0 600 450" xmlns="http://www.w3.org/2000/svg">
+          <rect width="600" height="450" fill="#18100E"/>
+          <rect x="100" y="80" width="400" height="290" fill="none" stroke="#D85A30" stroke-width="0.5" opacity="0.4"/>
+          <rect x="120" y="100" width="360" height="250" fill="none" stroke="#D85A30" stroke-width="0.3" opacity="0.25"/>
+          <text x="300" y="255" text-anchor="middle" font-family="Georgia,serif" font-size="72" fill="#D85A30" opacity="0.12" font-style="italic">OPUS</text>
+          <line x1="100" y1="225" x2="500" y2="225" stroke="#D85A30" stroke-width="0.4" opacity="0.3"/>
+          <circle cx="300" cy="225" r="6" fill="#D85A30" opacity="0.6"/>
+        </svg>
+      </div>
+      <div class="work-arrow">↗</div>
+      <div class="work-card-content">
+        <span class="work-tag">Editorial · Print</span>
+        <div class="work-title">OPUS — Independent Arts Magazine</div>
+        <p class="work-desc">Art direction and complete editorial design system for a quarterly print magazine covering contemporary art and culture.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process">
+  <div class="section-label reveal">How I Work</div>
+  <h2 class="reveal">The <em>Process</em></h2>
+  <div class="process-steps" style="margin-top: 3rem;">
+    <div class="process-step reveal">
+      <span class="step-num">01</span>
+      <div class="step-name">Discover</div>
+      <p class="step-desc">Deep listening. Understanding your goals, audience, and the landscape before a single pixel is drawn.</p>
+    </div>
+    <div class="process-step reveal">
+      <span class="step-num">02</span>
+      <div class="step-name">Define</div>
+      <p class="step-desc">Setting the creative direction — tone, territory, strategy — so we're aligned before we explore.</p>
+    </div>
+    <div class="process-step reveal">
+      <span class="step-num">03</span>
+      <div class="step-name">Design</div>
+      <p class="step-desc">Iterative making — concepts, refinement, feedback loops — until it's exactly right.</p>
+    </div>
+    <div class="process-step reveal">
+      <span class="step-num">04</span>
+      <div class="step-name">Deliver</div>
+      <p class="step-desc">Production-ready assets, documentation, and handoff — so the work lives well beyond our collaboration.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-label reveal" style="justify-content: center;">Let's Connect</div>
+  <h2 class="reveal">Have a <em>Project</em><br>in Mind?</h2>
+  <p class="reveal">Whether you're a startup, an agency, or an established brand — I'd love to hear about what you're building.</p>
+  <a href="mailto:hello@alexmercer.co" class="contact-email reveal">hello@alexmercer.co</a>
+  <div class="social-row reveal">
+    <a href="#" class="social-link">Dribbble</a>
+    <a href="#" class="social-link">Behance</a>
+    <a href="#" class="social-link">Instagram</a>
+    <a href="#" class="social-link">LinkedIn</a>
+    <a href="#" class="social-link">Read.cv</a>
+  </div>
+</section>
+
+<footer>
+  <span>© 2025 Alex Mercer. All rights reserved.</span>
+  <span>Designed with intent.</span>
+</footer>
+
+<script>
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursor-ring');
+  let mx = 0, my = 0, rx = 0, ry = 0;
+  document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
+  function animateCursor() {
+    cursor.style.left = mx + 'px'; cursor.style.top = my + 'px';
+    rx += (mx - rx) * 0.12; ry += (my - ry) * 0.12;
+    ring.style.left = rx + 'px'; ring.style.top = ry + 'px';
+    requestAnimationFrame(animateCursor);
+  }
+  animateCursor();
+  document.querySelectorAll('a, button, .skill-card, .work-card').forEach(el => {
+    el.addEventListener('mouseenter', () => {
+      cursor.style.width = '18px'; cursor.style.height = '18px';
+      ring.style.width = '56px'; ring.style.height = '56px'; ring.style.opacity = '0.3';
+    });
+    el.addEventListener('mouseleave', () => {
+      cursor.style.width = '10px'; cursor.style.height = '10px';
+      ring.style.width = '36px'; ring.style.height = '36px'; ring.style.opacity = '0.6';
+    });
+  });
+
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+  }, { threshold: 0.12 });
+  reveals.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
